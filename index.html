@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+    <meta name="description" content="Discover movies, events and experiences. Book your next big-screen moment with BookMyShow." />
+    <title>BookMyShow — Book tickets for the best experiences</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css?v=20261206-3" />
+    <script src="./script.js?v=20261206-3" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#home" aria-label="BookMyShow home"><span class="brand-symbol">b<span>.</span></span><span class="brand-word">book<span>my</span>show</span></a>
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="site-search" type="search" placeholder="Search for movies, events, plays, sports and activities" aria-label="Search movies and events" />
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="header-actions">
+          <button class="location-button" id="location-button" type="button" aria-label="Choose your city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span id="selected-city">Bengaluru</span><span class="chevron">⌄</span></button>
+          <button class="sign-in-button" id="open-account" type="button">Sign in</button>
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+        </div>
+      </div>
+    </header>
+    <nav class="category-nav" aria-label="Explore categories">
+      <div class="category-inner">
+        <div class="category-links">
+          <a class="category-link active" href="#movies">Movies</a><a class="category-link" href="#events">Stream</a><a class="category-link" href="#events">Events</a><a class="category-link" href="#events">Plays</a><a class="category-link" href="#events">Sports</a><a class="category-link" href="#events">Activities</a>
+        </div>
+        <div class="category-extra"><a href="#events">List Your Show</a><a href="#offers">Corporates</a><a href="#offers">Offers</a><a href="#offers">Gift Cards</a></div>
+      </div>
+    </nav>
+
+    <main id="home">
+      <section class="hero-wrap" aria-label="Featured experience">
+        <div class="hero-carousel">
+          <article class="hero-slide active" data-slide="0">
+            <div class="hero-image hero-image-one"></div>
+            <div class="hero-copy"><span class="hero-eyebrow"><span class="live-dot"></span> ONLY IN CINEMAS</span><p class="hero-kicker">THE BIGGEST STORIES<br />DESERVE THE BIG SCREEN</p><h1>Find your<br /><em>next favourite.</em></h1><a href="#movies" class="hero-cta">Explore movies <span>↗</span></a></div>
+            <div class="hero-film-stamp">YOUR SEAT<br /><b>IS WAITING</b><span>✦</span></div>
+          </article>
+          <article class="hero-slide" data-slide="1">
+            <div class="hero-image hero-image-two"></div>
+            <div class="hero-copy"><span class="hero-eyebrow"><span class="live-dot"></span> MAKE IT A NIGHT OUT</span><p class="hero-kicker">A LITTLE MAGIC<br />GOES A LONG WAY</p><h1>Live the<br /><em>moment.</em></h1><a href="#events" class="hero-cta">Find experiences <span>↗</span></a></div>
+            <div class="hero-film-stamp">OUT THERE<br /><b>IS YOUR NIGHT</b><span>✦</span></div>
+          </article>
+          <button class="slide-arrow slide-prev" aria-label="Previous featured slide" type="button">←</button><button class="slide-arrow slide-next" aria-label="Next featured slide" type="button">→</button>
+          <div class="slide-dots" aria-label="Choose featured slide"><button class="slide-dot active" aria-label="Slide 1" aria-pressed="true" type="button"></button><button class="slide-dot" aria-label="Slide 2" aria-pressed="false" type="button"></button></div>
+        </div>
+      </section>
+
+      <section class="section movies-section" id="movies">
+        <div class="section-heading">
+          <div><p class="section-overline">NOW SHOWING IN BENGALURU</p><h2>Recommended movies <span class="heading-spark">✳</span></h2></div>
+          <a class="view-all" href="#movies">See all <span>→</span></a>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter movies by language">
+          <button class="filter-chip active" type="button" data-language="all">All movies <span>8</span></button><button class="filter-chip" type="button" data-language="English">English</button><button class="filter-chip" type="button" data-language="Hindi">Hindi</button><button class="filter-chip" type="button" data-language="Kannada">Kannada</button><button class="filter-chip" type="button" data-language="Tamil">Tamil</button>
+          <span class="filter-note"><span class="showing-dot"></span> Demo inventory · Bengaluru</span>
+        </div>
+        <section class="recent-shows" aria-labelledby="recent-shows-title">
+          <div class="recent-shows-heading"><div><p class="section-overline">PLAN YOUR NEXT MOVIE NIGHT</p><h3 id="recent-shows-title">Upcoming shows</h3></div><span class="recent-shows-city" id="recent-shows-city">Bengaluru</span></div>
+          <p class="recent-shows-message" id="recent-shows-message" role="status">Loading demo showtimes…</p>
+          <div class="recent-show-list" id="recent-show-list"></div>
+        </section>
+        <p class="catalog-message" id="catalog-message" role="status" hidden></p>
+        <div class="movie-grid" id="movie-grid">
+          <article class="movie-card" data-title="The Last Horizon" data-language="English" data-rating="UA 13+" data-genre="Sci-Fi / Adventure" data-art="horizon">
+            <button class="poster poster-horizon" type="button" aria-label="Book The Last Horizon"><span class="poster-tag">NEW RELEASE</span><span class="poster-art"><i class="horizon-planet"></i><i class="horizon-ring"></i><b>THE LAST<br /><strong>HORIZON</strong></b><small>THE JOURNEY BEGINS</small></span><span class="poster-rating">★ 8.9 <i>• UA 13+</i></span></button>
+            <div class="movie-info"><h3>The Last Horizon</h3><p>English · Sci-Fi / Adventure</p><div class="movie-bottom"><span>2D, IMAX</span><button class="book-link" type="button">Book tickets <span>↗</span></button></div></div>
+          </article>
+          <article class="movie-card" data-title="Dil Se Dobaara" data-language="Hindi" data-rating="UA 13+" data-genre="Romance / Drama" data-art="dil">
+            <button class="poster poster-dil" type="button" aria-label="Book Dil Se Dobaara"><span class="poster-tag">TRENDING</span><span class="poster-art"><i class="dil-sun"></i><i class="dil-silhouette"></i><b>DIL SE<br /><strong>DOBAARA</strong></b><small>LOVE FINDS A WAY</small></span><span class="poster-rating">★ 8.2 <i>• UA 13+</i></span></button>
+            <div class="movie-info"><h3>Dil Se Dobaara</h3><p>Hindi · Romance / Drama</p><div class="movie-bottom"><span>2D</span><button class="book-link" type="button">Book tickets <span>↗</span></button></div></div>
+          </article>
+          <article class="movie-card" data-title="Kaala Paani" data-language="Kannada" data-rating="UA 16+" data-genre="Thriller / Mystery" data-art="kaala">
+            <button class="poster poster-kaala" type="button" aria-label="Book Kaala Paani"><span class="poster-tag">MUST WATCH</span><span class="poster-art"><i class="kaala-moon"></i><i class="kaala-water"></i><b>ಕಾಳ<br /><strong>PAANI</strong></b><small>SOME SECRETS STAY BURIED</small></span><span class="poster-rating">★ 9.1 <i>• UA 16+</i></span></button>
+            <div class="movie-info"><h3>Kaala Paani</h3><p>Kannada · Thriller / Mystery</p><div class="movie-bottom"><span>2D, 4DX</span><button class="book-link" type="button">Book tickets <span>↗</span></button></div></div>
+          </article>
+          <article class="movie-card" data-title="The Great Escape" data-language="English" data-rating="UA 7+" data-genre="Animation / Family" data-art="escape">
+            <button class="poster poster-escape" type="button" aria-label="Book The Great Escape"><span class="poster-tag">FAMILY PICK</span><span class="poster-art"><i class="escape-sun"></i><i class="escape-cloud cloud-a"></i><i class="escape-cloud cloud-b"></i><b>THE GREAT<br /><strong>ESCAPE</strong></b><small>SMALL PAWS. BIG PLANS.</small></span><span class="poster-rating">★ 8.5 <i>• UA 7+</i></span></button>
+            <div class="movie-info"><h3>The Great Escape</h3><p>English · Animation / Family</p><div class="movie-bottom"><span>2D, 3D</span><button class="book-link" type="button">Book tickets <span>↗</span></button></div></div>
+          </article>
+          <article class="movie-card" data-title="Vettaiyan: The Hunt" data-language="Tamil" data-rating="UA 16+" data-genre="Action / Thriller" data-art="vettai">
+            <button class="poster poster-vettai" type="button" aria-label="Book Vettaiyan: The Hunt"><span class="poster-tag">BLOCKBUSTER</span><span class="poster-art"><i class="vettai-flare"></i><i class="vettai-shadow"></i><b>VETTAIYAN<br /><strong>THE HUNT</strong></b><small>NO ONE RUNS FOREVER</small></span><span class="poster-rating">★ 8.7 <i>• UA 16+</i></span></button>
+            <div class="movie-info"><h3>Vettaiyan: The Hunt</h3><p>Tamil · Action / Thriller</p><div class="movie-bottom"><span>2D, IMAX</span><button class="book-link" type="button">Book tickets <span>↗</span></button></div></div>
+          </article>
+          <article class="movie-card" data-title="Namma Bengaluru" data-language="Kannada" data-rating="U" data-genre="Comedy / Drama" data-art="namma">
+            <button class="poster poster-namma" type="button" aria-label="Book Namma Bengaluru"><span class="poster-tag">LOCAL FAVOURITE</span><span class="poster-art"><i class="namma-sky"></i><i class="namma-building"></i><b>NAMMA<br /><strong>BENGALURU</strong></b><small>ONE CITY. A MILLION STORIES.</small></span><span class="poster-rating">★ 8.4 <i>• U</i></span></button>
+            <div class="movie-info"><h3>Namma Bengaluru</h3><p>Kannada · Comedy / Drama</p><div class="movie-bottom"><span>2D</span><button class="book-link" type="button">Book tickets <span>↗</span></button></div></div>
+          </article>
+          <article class="movie-card" data-title="Midnight in Mumbai" data-language="Hindi" data-rating="UA 13+" data-genre="Drama / Musical" data-art="midnight">
+            <button class="poster poster-midnight" type="button" aria-label="Book Midnight in Mumbai"><span class="poster-tag">NEW RELEASE</span><span class="poster-art"><i class="midnight-moon"></i><i class="midnight-city"></i><b>MIDNIGHT<br /><strong>IN MUMBAI</strong></b><small>WHEN THE CITY SINGS</small></span><span class="poster-rating">★ 8.1 <i>• UA 13+</i></span></button>
+            <div class="movie-info"><h3>Midnight in Mumbai</h3><p>Hindi · Drama / Musical</p><div class="movie-bottom"><span>2D</span><button class="book-link" type="button">Book tickets <span>↗</span></button></div></div>
+          </article>
+          <article class="movie-card" data-title="Orbit: Zero Hour" data-language="English" data-rating="UA 13+" data-genre="Sci-Fi / Action" data-art="orbit">
+            <button class="poster poster-orbit" type="button" aria-label="Book Orbit: Zero Hour"><span class="poster-tag">IMAX EXPERIENCE</span><span class="poster-art"><i class="orbit-planet"></i><i class="orbit-lines"></i><b>ORBIT<br /><strong>ZERO HOUR</strong></b><small>TIME IS RUNNING OUT</small></span><span class="poster-rating">★ 8.8 <i>• UA 13+</i></span></button>
+            <div class="movie-info"><h3>Orbit: Zero Hour</h3><p>English · Sci-Fi / Action</p><div class="movie-bottom"><span>2D, IMAX</span><button class="book-link" type="button">Book tickets <span>↗</span></button></div></div>
+          </article>
+        </div>
+        <div class="empty-state" id="movie-empty" hidden><span>✳</span><h3>No movies found</h3><p>Try a different title or language.</p></div>
+      </section>
+
+      <section class="section offer-section" id="offers">
+        <div class="offer-copy"><span class="offer-label"><span>✦</span> THE GOOD STUFF</span><h2>A great night out.<br /><em>Even better offers.</em></h2><p>These are sample promotions and cannot be redeemed.</p><a href="#offer-cards" class="offer-cta">Explore offers <span>↗</span></a></div>
+        <div class="offer-cards" id="offer-cards">
+          <article class="offer-card offer-card-orange"><span class="offer-card-tag">FIRST BOOKING</span><span class="offer-big">₹150<span>OFF</span></span><p>Your first movie night<br />just got better.</p><span class="offer-code">USE CODE <b>FIRSTSHOW</b></span><span class="offer-spark">✳</span></article>
+          <article class="offer-card offer-card-purple"><span class="offer-card-tag">WEEKEND PLANS</span><span class="offer-big">2<span>FOR</span>1</span><p>Double the seats.<br />Half the price.</p><span class="offer-code">WITH SELECT BANK CARDS</span><span class="offer-orbit">◉</span></article>
+        </div>
+        <div class="offer-decor offer-decor-one"></div><div class="offer-decor offer-decor-two"></div>
+      </section>
+
+      <section class="section events-section" id="events">
+        <div class="section-heading">
+          <div><p class="section-overline">MAKE PLANS, MAKE MEMORIES</p><h2>Beyond the big screen</h2></div>
+          <a class="view-all" href="#events">Explore all <span>→</span></a>
+        </div>
+        <div class="event-grid">
+          <a class="event-card event-comedy" href="#events"><span class="event-art"><span class="event-ring"></span><b>LOL<br />LIVE</b><i>✳</i></span><span class="event-info"><span>COMEDY · SAMPLE</span><strong>Laugh Out Loud: Bengaluru</strong><small data-event-day="5" data-event-time="7:30 PM">Upcoming Friday</small></span></a>
+          <a class="event-card event-music" href="#events"><span class="event-art"><span class="music-sun"></span><b>AFTER<br />HOURS</b><i>♫</i></span><span class="event-info"><span>MUSIC · SAMPLE</span><strong>After Hours: Indie Sessions</strong><small data-event-day="6" data-event-time="6:00 PM">Upcoming Saturday</small></span></a>
+          <a class="event-card event-food" href="#events"><span class="event-art"><span class="food-plate"></span><b>THE<br />TASTING<br />ROOM</b><i>✦</i></span><span class="event-info"><span>FOOD · SAMPLE</span><strong>The Bengaluru Tasting Room</strong><small data-event-day="0" data-event-time="12:00 PM">Upcoming Sunday</small></span></a>
+          <a class="event-card event-sport" href="#events"><span class="event-art"><span class="sport-ball"></span><b>GAME<br />ON!</b><i>↗</i></span><span class="event-info"><span>SPORTS · SAMPLE</span><strong>Play Hard: Weekend Football</strong><small data-event-day="6" data-event-time="4:00 PM">Upcoming Saturday</small></span></a>
+        </div>
+      </section>
+
+      <section class="newsletter">
+        <div class="newsletter-mark">b<span>.</span></div><div class="newsletter-copy"><span>THE WEEKEND STARTS HERE</span><h2>Save your movie updates preference.</h2><p>Demo only: your email stays in this browser; no messages will be sent.</p></div>
+        <form class="newsletter-form" id="newsletter-form"><label class="sr-only" for="newsletter-email">Your email address</label><input id="newsletter-email" name="email" type="email" required placeholder="Enter your email address" /><button type="submit">Save preference <span>→</span></button><button class="unsubscribe-button" id="unsubscribe-newsletter" type="button">Unsubscribe</button></form>
+      </section>
+    </main>
+
+    <footer class="footer" id="help">
+      <div class="footer-main">
+        <a class="brand footer-brand" href="#home"><span class="brand-symbol">b<span>.</span></span><span class="brand-word">book<span>my</span>show</span></a>
+        <p>Bringing you the best of entertainment, one ticket at a time.</p>
+        <div class="footer-links"><a href="#movies">Movies</a><a href="#events">Events</a><a href="#offers">Offers</a><a href="#help">Help &amp; support</a><button type="button" id="footer-register">Create an account</button></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="current-year"></span> Bigtree Entertainment Pvt. Ltd. All rights reserved.</span><span>Made for movie people <b>♥</b></span></div>
+    </footer>
+
+    <div class="overlay" id="account-modal" aria-hidden="true">
+      <section class="dialog account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title">
+        <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+        <div class="dialog-brand"><span class="brand-symbol">b<span>.</span></span><span>book<span>my</span>show</span></div>
+        <div class="account-intro"><span class="dialog-eyebrow">YOUR NEXT GREAT NIGHT STARTS HERE</span><h2 id="account-title">Welcome to the show.</h2><p>Sign in or create an account for this browser-only demo. Accounts stay on this device and are not secure or shared across devices.</p></div>
+        <div class="account-tabs" role="tablist"><button class="account-tab active" id="signin-tab" type="button" role="tab" aria-selected="true">Sign in</button><button class="account-tab" id="register-tab" type="button" role="tab" aria-selected="false">Create account</button></div>
+        <form class="account-form" id="signin-form">
+          <label for="signin-email">EMAIL ADDRESS</label><input id="signin-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          <label for="signin-password">PASSWORD</label><input id="signin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" required />
+          <button class="forgot-link" id="forgot-password" type="button">Forgot password?</button>
+          <button class="form-primary" type="submit">Sign in <span>→</span></button>
+          <p class="form-message" aria-live="polite"></p><p class="terms-note">By continuing, you agree to our <a href="#help">Terms of Service</a> and <a href="#help">Privacy Policy</a>.</p>
+        </form>
+        <form class="account-form" id="register-form" hidden>
+          <div class="form-row"><div><label for="register-first-name">FIRST NAME</label><input id="register-first-name" name="firstName" autocomplete="given-name" placeholder="First name" required minlength="2" /></div><div><label for="register-last-name">LAST NAME</label><input id="register-last-name" name="lastName" autocomplete="family-name" placeholder="Last name" required minlength="2" /></div></div>
+          <label for="register-email">EMAIL ADDRESS</label><input id="register-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          <label for="register-phone">MOBILE NUMBER</label><div class="phone-input"><span>🇮🇳 +91</span><input id="register-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" aria-describedby="phone-hint" required /></div><small class="input-hint" id="phone-hint">Enter a valid 10-digit Indian mobile number.</small>
+          <label for="register-password">CREATE PASSWORD</label><input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required />
+          <label class="consent-check"><input name="updates" type="checkbox" checked /><span>Show me movie recommendations and offers in this demo.</span></label>
+          <button class="form-primary" type="submit">Create my account <span>→</span></button>
+          <p class="form-message" aria-live="polite"></p><p class="terms-note">By creating an account, you agree to our <a href="#help">Terms of Service</a> and <a href="#help">Privacy Policy</a>.</p>
+        </form>
+        <div class="account-success" id="account-success" hidden>
+          <span class="success-icon">✓</span><h3 id="success-title">You're all set!</h3><p id="success-copy">Your account is ready. Let’s find your next favourite.</p>
+          <div class="account-profile-actions"><button class="secondary-action" id="view-bookings" type="button">My bookings</button><button class="secondary-action" id="view-favorites" type="button">Saved movies</button><button class="secondary-action" id="sign-out" type="button">Sign out</button></div>
+          <div class="profile-list" id="profile-list" hidden></div>
+          <button class="form-primary" id="success-close" type="button">Continue browsing <span>→</span></button>
+        </div>
+      </section>
+    </div>
+
+    <div class="overlay" id="booking-modal" aria-hidden="true">
+      <section class="dialog booking-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+        <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+        <div class="booking-header"><span class="booking-overline" id="booking-overline">DEMO TICKET BOOKING</span><h2 id="booking-title">Movie title</h2><p id="booking-meta">Rating · Genre</p></div>
+        <div class="booking-step" id="date-step"><span>1</span><div><b>Pick a date</b><small>Choose when you want to go</small></div></div>
+        <div class="date-options" id="date-options" role="group" aria-label="Choose a date"></div>
+        <div class="booking-step" id="show-step"><span>2</span><div><b>Pick a showtime</b><small>Demo prices only · no payment taken</small></div></div>
+        <div class="showtime-options" id="showtime-options" role="group" aria-label="Choose a showtime"></div>
+        <p class="booking-message" id="booking-message" role="status"></p>
+        <div class="booking-footer" id="showtime-footer"><span id="theater-label">Select a showtime</span><button class="form-primary" id="continue-seats" type="button" disabled>Choose seats <span>→</span></button></div>
+        <div class="seat-selection" id="seat-selection" hidden>
+          <div class="seat-topline"><b>Select your seats</b><span id="seat-price">Demo seat prices vary by row</span></div><div class="seat-screen"><span>SCREEN THIS WAY</span></div>
+          <div class="seat-map" role="group" aria-label="Select seats">
+            <div class="seat-legend"><span><i></i> Available</span><span><i class="legend-selected"></i> Selected</span><span><i class="legend-taken"></i> Occupied</span></div>
+          </div>
+          <p class="booking-message" id="seat-message" role="status"></p>
+          <div class="booking-footer seat-footer"><span id="seat-total">Select seats to continue</span><button class="form-primary" id="confirm-booking" type="button" disabled>Confirm demo booking <span>→</span></button></div>
+        </div>
+      </section>
+    </div>
+    <div class="overlay" id="city-modal" aria-hidden="true">
+      <section class="dialog city-dialog" role="dialog" aria-modal="true" aria-labelledby="city-title">
+        <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+        <div class="city-dialog-heading"><span class="dialog-eyebrow">YOUR CITY, YOUR SHOW</span><h2 id="city-title">Choose a city</h2><p>Demo showtimes are generated for the city you choose.</p></div>
+        <button class="location-detect" id="detect-location" type="button">◎ Use my current location</button>
+        <p class="location-message" id="location-message" role="status"></p>
+        <div class="city-list" id="city-list" role="group" aria-label="Popular Indian cities"></div>
+        <p class="city-note">Location access is optional. Coordinates are used only in this browser to choose the nearest demo city. All venues and showtimes are samples.</p>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
